@@ -11,9 +11,6 @@ import (
 
 // Routes lists the endpoints of the oidc API group.
 var Routes = []shared.RESTRoute{
-	{Method: "GET", Path: "/enterprises/{enterprise}/actions/oidc/customization/properties/repo", Endpoints: []string{"oidc.listOidcCustomPropertyInclusionsForEnterprise"}},
-	{Method: "POST", Path: "/enterprises/{enterprise}/actions/oidc/customization/properties/repo", Endpoints: []string{"oidc.createOidcCustomPropertyInclusionForEnterprise"}},
-	{Method: "DELETE", Path: "/enterprises/{enterprise}/actions/oidc/customization/properties/repo/{custom_property_name}", Endpoints: []string{"oidc.deleteOidcCustomPropertyInclusionForEnterprise"}},
 	{Method: "GET", Path: "/orgs/{org}/actions/oidc/customization/properties/repo", Endpoints: []string{"oidc.listOidcCustomPropertyInclusionsForOrg"}},
 	{Method: "POST", Path: "/orgs/{org}/actions/oidc/customization/properties/repo", Endpoints: []string{"oidc.createOidcCustomPropertyInclusionForOrg"}},
 	{Method: "DELETE", Path: "/orgs/{org}/actions/oidc/customization/properties/repo/{custom_property_name}", Endpoints: []string{"oidc.deleteOidcCustomPropertyInclusionForOrg"}},

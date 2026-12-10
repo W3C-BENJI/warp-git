@@ -11,7 +11,6 @@ import (
 
 // Routes lists the endpoints of the secretscanning API group.
 var Routes = []shared.RESTRoute{
-	{Method: "GET", Path: "/enterprises/{enterprise}/secret-scanning/alerts", Endpoints: []string{"secretscanning.listAlertsForEnterprise"}},
 	{Method: "GET", Path: "/orgs/{org}/secret-scanning/alerts", Endpoints: []string{"secretscanning.listAlertsForOrg"}},
 	{Method: "DELETE", Path: "/orgs/{org}/secret-scanning/custom-patterns", Endpoints: []string{"secretscanning.bulkDeleteOrgCustomPatterns"}},
 	{Method: "GET", Path: "/orgs/{org}/secret-scanning/custom-patterns", Endpoints: []string{"secretscanning.listOrgCustomPatterns"}},

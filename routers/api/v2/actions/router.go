@@ -11,10 +11,6 @@ import (
 
 // Routes lists the endpoints of the actions API group.
 var Routes = []shared.RESTRoute{
-	{Method: "GET", Path: "/enterprises/{enterprise}/actions/cache/retention-limit", Endpoints: []string{"actions.getActionsCacheRetentionLimitForEnterprise"}},
-	{Method: "PUT", Path: "/enterprises/{enterprise}/actions/cache/retention-limit", Endpoints: []string{"actions.setActionsCacheRetentionLimitForEnterprise"}},
-	{Method: "GET", Path: "/enterprises/{enterprise}/actions/cache/storage-limit", Endpoints: []string{"actions.getActionsCacheStorageLimitForEnterprise"}},
-	{Method: "PUT", Path: "/enterprises/{enterprise}/actions/cache/storage-limit", Endpoints: []string{"actions.setActionsCacheStorageLimitForEnterprise"}},
 	{Method: "GET", Path: "/organizations/{org}/actions/cache/retention-limit", Endpoints: []string{"actions.getActionsCacheRetentionLimitForOrganization"}},
 	{Method: "PUT", Path: "/organizations/{org}/actions/cache/retention-limit", Endpoints: []string{"actions.setActionsCacheRetentionLimitForOrganization"}},
 	{Method: "GET", Path: "/organizations/{org}/actions/cache/storage-limit", Endpoints: []string{"actions.getActionsCacheStorageLimitForOrganization"}},

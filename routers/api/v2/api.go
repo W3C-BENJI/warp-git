@@ -18,7 +18,6 @@ import (
 	"gitea.dev/routers/api/v2/billing"
 	"gitea.dev/routers/api/v2/campaigns"
 	"gitea.dev/routers/api/v2/checks"
-	"gitea.dev/routers/api/v2/classroom"
 	"gitea.dev/routers/api/v2/codequality"
 	"gitea.dev/routers/api/v2/codescanning"
 	"gitea.dev/routers/api/v2/codesecurity"
@@ -66,7 +65,7 @@ func endpointsHandler(w http.ResponseWriter, req *http.Request) {
 }
 
 func restRoutesHandler(w http.ResponseWriter, req *http.Request) {
-	routes := make([]shared.RESTRoute, 0, 1368)
+	routes := make([]shared.RESTRoute, 0, 1330)
 	for _, group := range [][]shared.RESTRoute{
 		actions.Routes,
 		activity.Routes,
@@ -79,7 +78,6 @@ func restRoutesHandler(w http.ResponseWriter, req *http.Request) {
 		billing.Routes,
 		campaigns.Routes,
 		checks.Routes,
-		classroom.Routes,
 		codequality.Routes,
 		codescanning.Routes,
 		codesecurity.Routes,
@@ -143,7 +141,6 @@ func Routes() *web.Router {
 		billing.Register,
 		campaigns.Register,
 		checks.Register,
-		classroom.Register,
 		codequality.Register,
 		codescanning.Register,
 		codesecurity.Register,

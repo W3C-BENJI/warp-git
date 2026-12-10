@@ -11,10 +11,6 @@ import (
 
 // Routes lists the endpoints of the dependabot API group.
 var Routes = []shared.RESTRoute{
-	{Method: "GET", Path: "/enterprises/{enterprise}/dependabot/alerts", Endpoints: []string{"dependabot.listAlertsForEnterprise"}},
-	{Method: "GET", Path: "/enterprises/{enterprise}/dependabot/repository-access", Endpoints: []string{"dependabot.repositoryAccessForEnterprise"}},
-	{Method: "PATCH", Path: "/enterprises/{enterprise}/dependabot/repository-access", Endpoints: []string{"dependabot.updateRepositoryAccessForEnterprise"}},
-	{Method: "PUT", Path: "/enterprises/{enterprise}/dependabot/repository-access/default-level", Endpoints: []string{"dependabot.setRepositoryAccessDefaultLevelForEnterprise"}},
 	{Method: "GET", Path: "/orgs/{org}/dependabot/alerts", Endpoints: []string{"dependabot.listAlertsForOrg"}},
 	{Method: "GET", Path: "/orgs/{org}/dependabot/repository-access", Endpoints: []string{"dependabot.repositoryAccessForOrg"}},
 	{Method: "PATCH", Path: "/orgs/{org}/dependabot/repository-access", Endpoints: []string{"dependabot.updateRepositoryAccessForOrg"}},

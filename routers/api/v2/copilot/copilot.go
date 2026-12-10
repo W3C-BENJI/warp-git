@@ -11,17 +11,6 @@ import (
 
 // Routes lists the endpoints of the copilot API group.
 var Routes = []shared.RESTRoute{
-	{Method: "GET", Path: "/enterprises/{enterprise}/copilot/metrics/reports/enterprise-1-day", Endpoints: []string{"copilot.copilotEnterpriseOneDayUsageMetrics"}},
-	{Method: "GET", Path: "/enterprises/{enterprise}/copilot/metrics/reports/enterprise-28-day/latest", Endpoints: []string{"copilot.copilotEnterpriseUsageMetrics"}},
-	{Method: "GET", Path: "/enterprises/{enterprise}/copilot/metrics/reports/repos-1-day", Endpoints: []string{"copilot.copilotEnterpriseReposOneDayReport"}},
-	{Method: "GET", Path: "/enterprises/{enterprise}/copilot/metrics/reports/user-teams-1-day", Endpoints: []string{"copilot.copilotEnterpriseUserTeamsOneDayReport"}},
-	{Method: "GET", Path: "/enterprises/{enterprise}/copilot/metrics/reports/users-1-day", Endpoints: []string{"copilot.copilotUsersOneDayUsageMetrics"}},
-	{Method: "GET", Path: "/enterprises/{enterprise}/copilot/metrics/reports/users-28-day/latest", Endpoints: []string{"copilot.copilotUsersUsageMetrics"}},
-	{Method: "GET", Path: "/enterprises/{enterprise}/copilot/policies/code-review", Endpoints: []string{"copilot.getEnterpriseCodeReviewPolicy"}},
-	{Method: "PUT", Path: "/enterprises/{enterprise}/copilot/policies/code-review", Endpoints: []string{"copilot.setEnterpriseCodeReviewPolicy"}},
-	{Method: "PUT", Path: "/enterprises/{enterprise}/copilot/policies/coding_agent", Endpoints: []string{"copilot.setEnterpriseCodingAgentPolicy"}},
-	{Method: "DELETE", Path: "/enterprises/{enterprise}/copilot/policies/coding_agent/organizations", Endpoints: []string{"copilot.removeOrganizationsFromEnterpriseCodingAgentPolicy"}},
-	{Method: "POST", Path: "/enterprises/{enterprise}/copilot/policies/coding_agent/organizations", Endpoints: []string{"copilot.addOrganizationsToEnterpriseCodingAgentPolicy"}},
 	{Method: "GET", Path: "/orgs/{org}/copilot/billing", Endpoints: []string{"copilot.getCopilotOrganizationDetails"}},
 	{Method: "GET", Path: "/orgs/{org}/copilot/billing/seats", Endpoints: []string{"copilot.listCopilotSeats"}},
 	{Method: "DELETE", Path: "/orgs/{org}/copilot/billing/selected_teams", Endpoints: []string{"copilot.cancelCopilotSeatAssignmentForTeams"}},
