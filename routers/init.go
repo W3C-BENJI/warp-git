@@ -28,6 +28,7 @@ import (
 	actions_router "gitea.dev/routers/api/actions"
 	packages_router "gitea.dev/routers/api/packages"
 	apiv1 "gitea.dev/routers/api/v1"
+	apiv2 "gitea.dev/routers/api/v2"
 	"gitea.dev/routers/common"
 	"gitea.dev/routers/private"
 	web_routers "gitea.dev/routers/web"
@@ -181,6 +182,7 @@ func NormalRoutes() *web.Router {
 
 	r.Mount("/", web_routers.Routes())
 	r.Mount("/api/v1", apiv1.Routes())
+	r.Mount("/api/v2", apiv2.Routes())
 	r.Mount("/api/internal", private.Routes())
 
 	r.Post("/-/fetch-redirect", common.FetchRedirectDelegate)
