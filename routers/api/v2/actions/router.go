@@ -1,10 +1,12 @@
 // Copyright 2026 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
-// Package actions contains the boilerplate v2 endpoints for the actions API group.
+// Package actions implements the v2 actions API group.
 package actions
 
 import (
+	"net/http"
+
 	"gitea.dev/modules/web"
 	"gitea.dev/routers/api/v2/shared"
 )
@@ -209,7 +211,30 @@ var Routes = []shared.RESTRoute{
 	{Method: "PATCH", Path: "/repos/{owner}/{repo}/environments/{environment_name}/variables/{name}", Endpoints: []string{"actions.updateEnvironmentVariable"}},
 }
 
+// TODO: most routes still fall back to shared.Register; move each one into
+// implemented as its controller is written.
+// implemented maps a route to its controller. Routes without an entry keep
+// the shared echo response until their handler is written.
+var implemented = map[string]http.HandlerFunc{
+	"GET /repos/{owner}/{repo}/actions/runs":                    listWorkflowRuns,
+	"GET /repos/{owner}/{repo}/actions/runs/{run_id}":           getWorkflowRun,
+	"GET /repos/{owner}/{repo}/actions/runs/{run_id}/jobs":      listJobsForWorkflowRun,
+	"GET /repos/{owner}/{repo}/actions/jobs/{job_id}":           getJob,
+	"GET /repos/{owner}/{repo}/actions/artifacts":               listArtifacts,
+	"GET /repos/{owner}/{repo}/actions/artifacts/{artifact_id}": getArtifact,
+	"GET /repos/{owner}/{repo}/actions/workflows":               listWorkflows,
+	"GET /repos/{owner}/{repo}/actions/runners":                 listRunners,
+}
+
 // Register adds the actions API group routes to the router.
 func Register(m *web.Router) {
-	shared.Register(m, Routes)
+	pending := make([]shared.RESTRoute, 0, len(Routes))
+	for _, route := range Routes {
+		if handler, ok := implemented[route.Method+" "+route.Path]; ok {
+			m.Methods(route.Method, route.Path, handler)
+			continue
+		}
+		pending = append(pending, route)
+	}
+	shared.Register(m, pending)
 }

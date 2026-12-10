@@ -5,6 +5,8 @@
 package pulls
 
 import (
+	"net/http"
+
 	"gitea.dev/modules/web"
 	"gitea.dev/routers/api/v2/shared"
 )
@@ -49,7 +51,26 @@ var Routes = []shared.RESTRoute{
 	{Method: "POST", Path: "/repos/{owner}/{repo}/stacks/{stack_number}/unstack", Endpoints: []string{"pulls.unstack"}},
 }
 
+// implemented maps a route to its controller. Routes without an entry keep
+// the shared echo response until their handler is written.
+var implemented = map[string]http.HandlerFunc{
+	"GET /repos/{owner}/{repo}/pulls":                        listPullRequests,
+	"GET /repos/{owner}/{repo}/pulls/{pull_number}":          getPullRequest,
+	"GET /repos/{owner}/{repo}/pulls/{pull_number}/reviews":  listReviews,
+	"GET /repos/{owner}/{repo}/pulls/{pull_number}/comments": listReviewComments,
+	"GET /repos/{owner}/{repo}/pulls/{pull_number}/commits":  listCommits,
+	"GET /repos/{owner}/{repo}/pulls/{pull_number}/files":    listFiles,
+}
+
 // Register adds the pulls API group routes to the router.
 func Register(m *web.Router) {
-	shared.Register(m, Routes)
+	pending := make([]shared.RESTRoute, 0, len(Routes))
+	for _, route := range Routes {
+		if handler, ok := implemented[route.Method+" "+route.Path]; ok {
+			m.Methods(route.Method, route.Path, handler)
+			continue
+		}
+		pending = append(pending, route)
+	}
+	shared.Register(m, pending)
 }

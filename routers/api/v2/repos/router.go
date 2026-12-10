@@ -1,15 +1,16 @@
 // Copyright 2026 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
-// Package repos contains the boilerplate v2 endpoints for the repos API group.
+// Package repos contains the v2 endpoints for the repos API group.
 package repos
 
 import (
+	"net/http"
+
 	"gitea.dev/modules/web"
 	"gitea.dev/routers/api/v2/shared"
 )
 
-// Routes lists the endpoints of the repos API group.
 var Routes = []shared.RESTRoute{
 	{Method: "GET", Path: "/orgs/{org}/repos", Endpoints: []string{"repos.listForOrg"}},
 	{Method: "POST", Path: "/orgs/{org}/repos", Endpoints: []string{"repos.createInOrg"}},
@@ -217,7 +218,28 @@ var Routes = []shared.RESTRoute{
 	{Method: "GET", Path: "/users/{username}/repos", Endpoints: []string{"repos.listForUser"}},
 }
 
+// implemented maps a route to its controller. Routes without an entry keep
+// using the shared echo fallback.
+var implemented = map[string]http.HandlerFunc{
+	"GET /orgs/{org}/repos":                           listOrgRepositories,
+	"GET /repos/{owner}/{repo}":                       getRepository,
+	"GET /repos/{owner}/{repo}/branches":              listBranches,
+	"GET /repos/{owner}/{repo}/branches/{branch}":     getBranch,
+	"GET /repos/{owner}/{repo}/tags":                  listTags,
+	"GET /repos/{owner}/{repo}/releases":              listReleases,
+	"GET /repos/{owner}/{repo}/releases/{release_id}": getRelease,
+	"GET /users/{username}/repos":                     listUserRepositories,
+}
+
 // Register adds the repos API group routes to the router.
 func Register(m *web.Router) {
-	shared.Register(m, Routes)
+	pending := make([]shared.RESTRoute, 0, len(Routes))
+	for _, route := range Routes {
+		if handler, ok := implemented[route.Method+" "+route.Path]; ok {
+			m.Methods(route.Method, route.Path, handler)
+			continue
+		}
+		pending = append(pending, route)
+	}
+	shared.Register(m, pending)
 }
