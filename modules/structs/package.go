@@ -17,7 +17,7 @@ type Package struct {
 	Repository *Repository `json:"repository"`
 	// The user who created this package
 	Creator *User `json:"creator"`
-	// The type of the package (e.g., npm, maven, docker)
+	// The type of the package (e.g., npm, cargo, container)
 	Type string `json:"type"`
 	// The name of the package
 	Name string `json:"name"`
@@ -46,6 +46,6 @@ type PackageFile struct {
 	HashSHA256 string `json:"sha256"`
 	// The SHA512 hash of the package file
 	HashSHA512 string `json:"sha512"`
-	// The type specific properties locating the package file, e.g. the distribution and component of a Debian package
+	// The type specific properties locating the package file
 	Properties map[string]string `json:"properties,omitempty"`
 }

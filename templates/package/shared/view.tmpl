@@ -17,30 +17,14 @@
 </div>
 <div class="packages-content">
 	<div class="packages-content-left">
-		{{template "package/content/alpine" .}}
-		{{template "package/content/arch" .}}
 		{{template "package/content/cargo" .}}
-		{{template "package/content/chef" .}}
-		{{template "package/content/composer" .}}
-		{{template "package/content/conan" .}}
-		{{template "package/content/conda" .}}
 		{{template "package/content/container" .}}
-		{{template "package/content/cran" .}}
-		{{template "package/content/debian" .}}
 		{{template "package/content/generic" .}}
 		{{template "package/content/go" .}}
 		{{template "package/content/helm" .}}
-		{{template "package/content/maven" .}}
 		{{template "package/content/npm" .}}
-		{{template "package/content/nuget" .}}
-		{{template "package/content/pub" .}}
-		{{template "package/content/pypi" .}}
-		{{template "package/content/rpm" .}}
 		{{template "package/content/rubygems" .}}
 		{{template "package/content/swift" .}}
-		{{template "package/content/terraform" .}}
-		{{template "package/content/terraform_module" .}}
-		{{template "package/content/vagrant" .}}
 	</div>
 	<div class="ui segment packages-content-right">
 		<strong>{{ctx.Locale.Tr "packages.details"}}</strong>
@@ -51,28 +35,13 @@
 			{{end}}
 			<div class="item">{{svg "octicon-calendar"}} {{DateUtils.TimeSince .PackageDescriptor.Version.CreatedUnix}}</div>
 			<div class="item">{{svg "octicon-download"}} {{.PackageDescriptor.Version.DownloadCount}}</div>
-			{{template "package/metadata/alpine" .}}
-			{{template "package/metadata/arch" .}}
 			{{template "package/metadata/cargo" .}}
-			{{template "package/metadata/chef" .}}
-			{{template "package/metadata/composer" .}}
-			{{template "package/metadata/conan" .}}
-			{{template "package/metadata/conda" .}}
 			{{template "package/metadata/container" .}}
-			{{template "package/metadata/cran" .}}
-			{{template "package/metadata/debian" .}}
 			{{template "package/metadata/generic" .}}
 			{{template "package/metadata/helm" .}}
-			{{template "package/metadata/maven" .}}
 			{{template "package/metadata/npm" .}}
-			{{template "package/metadata/nuget" .}}
-			{{template "package/metadata/pub" .}}
-			{{template "package/metadata/pypi" .}}
-			{{template "package/metadata/rpm" .}}
 			{{template "package/metadata/rubygems" .}}
 			{{template "package/metadata/swift" .}}
-			{{template "package/metadata/terraform" .}}
-			{{template "package/metadata/vagrant" .}}
 			{{if not (and (eq .PackageDescriptor.Package.Type "container") .PackageDescriptor.Metadata.Manifests)}}
 			<div class="item">{{svg "octicon-database"}} {{FormatByteSize .PackageDescriptor.CalculateBlobSize}}</div>
 			{{end}}

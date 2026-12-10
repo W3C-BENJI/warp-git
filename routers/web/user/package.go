@@ -7,8 +7,6 @@ import (
 	gocontext "context"
 	"net/http"
 	"net/url"
-	"time"
-	"uuid"
 
 	"gitea.dev/models/db"
 	org_model "gitea.dev/models/organization"
@@ -17,18 +15,11 @@ import (
 	"gitea.dev/models/perm"
 	access_model "gitea.dev/models/perm/access"
 	repo_model "gitea.dev/models/repo"
-	"gitea.dev/modules/container"
 	"gitea.dev/modules/httplib"
 	"gitea.dev/modules/optional"
-	alpine_module "gitea.dev/modules/packages/alpine"
-	arch_module "gitea.dev/modules/packages/arch"
 	container_module "gitea.dev/modules/packages/container"
-	rpm_module "gitea.dev/modules/packages/rpm"
-	terraform_module "gitea.dev/modules/packages/terraform"
-	tfmod "gitea.dev/modules/packages/terraform_module"
 	"gitea.dev/modules/setting"
 	"gitea.dev/modules/templates"
-	"gitea.dev/modules/util"
 	"gitea.dev/modules/web"
 	packages_helper "gitea.dev/routers/api/packages/helper"
 	shared_user "gitea.dev/routers/web/shared/user"
@@ -199,72 +190,7 @@ func ViewPackageVersion(ctx *context.Context) {
 	}
 	ctx.Data["PackageRegistryHost"] = registryHostURL.Host
 
-	if submodule := ctx.PathParam("submodule"); submodule != "" {
-		metadata, ok := pd.Metadata.(*tfmod.Metadata) // the route is shared by all package types
-		if !ok || metadata.Submodules[submodule] == nil {
-			ctx.NotFound()
-			return
-		}
-		ctx.Data["PackageSubmodule"] = submodule
-		ctx.Data["Title"] = pd.Package.Name + " //modules/" + submodule
-	}
-
 	switch pd.Package.Type {
-	case packages_model.TypeAlpine:
-		branches := make(container.Set[string])
-		repositories := make(container.Set[string])
-		architectures := make(container.Set[string])
-
-		for _, f := range pd.Files {
-			for _, pp := range f.Properties {
-				switch pp.Name {
-				case alpine_module.PropertyBranch:
-					branches.Add(pp.Value)
-				case alpine_module.PropertyRepository:
-					repositories.Add(pp.Value)
-				case alpine_module.PropertyArchitecture:
-					architectures.Add(pp.Value)
-				}
-			}
-		}
-
-		ctx.Data["Branches"] = util.Sorted(branches.Values())
-		ctx.Data["Repositories"] = util.Sorted(repositories.Values())
-		ctx.Data["Architectures"] = util.Sorted(architectures.Values())
-	case packages_model.TypeArch:
-		repositories := make(container.Set[string])
-		architectures := make(container.Set[string])
-
-		for _, f := range pd.Files {
-			for _, pp := range f.Properties {
-				switch pp.Name {
-				case arch_module.PropertyRepository:
-					repositories.Add(pp.Value)
-				case arch_module.PropertyArchitecture:
-					architectures.Add(pp.Value)
-				}
-			}
-		}
-
-		ctx.Data["Repositories"] = util.Sorted(repositories.Values())
-		ctx.Data["Architectures"] = util.Sorted(architectures.Values())
-	case packages_model.TypeRpm:
-		groups := make(container.Set[string])
-		architectures := make(container.Set[string])
-
-		for _, f := range pd.Files {
-			for _, pp := range f.Properties {
-				switch pp.Name {
-				case rpm_module.PropertyGroup:
-					groups.Add(pp.Value)
-				case rpm_module.PropertyArchitecture:
-					architectures.Add(pp.Value)
-				}
-			}
-		}
-
-		ctx.Data["Groups"] = util.Sorted(groups.Values())
-		ctx.Data["Architectures"] = util.Sorted(architectures.Values())
 	case packages_model.TypeContainer:
 		imageMetadata := pd.Metadata
 		if versionSub != "" {
@@ -535,57 +461,4 @@ func DownloadPackageFile(ctx *context.Context) {
 		LastModified:       pf.CreatedUnix.AsLocalTime(),
 		ContentDisposition: httplib.ContentDispositionAttachment,
 	})
-}
-
-// ActionPackageTerraformLock locks a terraform state
-func ActionPackageTerraformLock(ctx *context.Context) {
-	pd := ctx.Package.Descriptor
-	if pd.Package.Type != packages_model.TypeTerraformState {
-		ctx.NotFound()
-		return
-	}
-
-	existingLock, err := terraform_module.GetLock(ctx, pd.Package.ID)
-	if err != nil {
-		ctx.ServerErrorAuto(err)
-		return
-	}
-	if existingLock.IsLocked() {
-		ctx.Flash.Error(ctx.Tr("packages.terraform.lock.error.already_locked"))
-		ctx.Redirect(pd.VersionWebLink())
-		return
-	}
-
-	lockID := uuid.New().String()
-	lockInfo := &terraform_module.LockInfo{
-		ID:        lockID,
-		Operation: "Manual UI Lock",
-		Who:       ctx.Doer.Name,
-		Created:   time.Now(),
-	}
-
-	if err := terraform_module.SetLock(ctx, pd.Package.ID, lockInfo); err != nil {
-		ctx.ServerErrorAuto(err)
-		return
-	}
-
-	ctx.Flash.Success(ctx.Tr("packages.terraform.lock.success"))
-	ctx.Redirect(pd.VersionWebLink())
-}
-
-// ActionPackageTerraformUnlock unlocks a terraform state
-func ActionPackageTerraformUnlock(ctx *context.Context) {
-	pd := ctx.Package.Descriptor
-	if pd.Package.Type != packages_model.TypeTerraformState {
-		ctx.NotFound()
-		return
-	}
-
-	if err := terraform_module.RemoveLock(ctx, pd.Package.ID); err != nil {
-		ctx.ServerErrorAuto(err)
-		return
-	}
-
-	ctx.Flash.Success(ctx.Tr("packages.terraform.unlock.success"))
-	ctx.Redirect(pd.VersionWebLink())
 }

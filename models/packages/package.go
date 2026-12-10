@@ -30,167 +30,71 @@ type Type string
 
 // List of supported packages
 const (
-	TypeAlpine          Type = "alpine"
-	TypeArch            Type = "arch"
-	TypeCargo           Type = "cargo"
-	TypeChef            Type = "chef"
-	TypeComposer        Type = "composer"
-	TypeConan           Type = "conan"
-	TypeConda           Type = "conda"
-	TypeContainer       Type = "container"
-	TypeCran            Type = "cran"
-	TypeDebian          Type = "debian"
-	TypeGeneric         Type = "generic"
-	TypeGo              Type = "go"
-	TypeHelm            Type = "helm"
-	TypeMaven           Type = "maven"
-	TypeNpm             Type = "npm"
-	TypeNuGet           Type = "nuget"
-	TypePub             Type = "pub"
-	TypePyPI            Type = "pypi"
-	TypeRpm             Type = "rpm"
-	TypeRubyGems        Type = "rubygems"
-	TypeSwift           Type = "swift"
-	TypeTerraformModule Type = "terraform-module"
-	TypeTerraformState  Type = "terraform"
-	TypeVagrant         Type = "vagrant"
+	TypeCargo     Type = "cargo"
+	TypeContainer Type = "container"
+	TypeGeneric   Type = "generic"
+	TypeGo        Type = "go"
+	TypeHelm      Type = "helm"
+	TypeNpm       Type = "npm"
+	TypeRubyGems  Type = "rubygems"
+	TypeSwift     Type = "swift"
 )
 
 var TypeList = []Type{
-	TypeAlpine,
-	TypeArch,
 	TypeCargo,
-	TypeChef,
-	TypeComposer,
-	TypeConan,
-	TypeConda,
 	TypeContainer,
-	TypeCran,
-	TypeDebian,
 	TypeGeneric,
 	TypeGo,
 	TypeHelm,
-	TypeMaven,
 	TypeNpm,
-	TypeNuGet,
-	TypePub,
-	TypePyPI,
-	TypeRpm,
 	TypeRubyGems,
 	TypeSwift,
-	TypeTerraformModule,
-	TypeTerraformState,
-	TypeVagrant,
 }
 
 // Name gets the name of the package type
 func (pt Type) Name() string {
 	switch pt {
-	case TypeAlpine:
-		return "Alpine"
-	case TypeArch:
-		return "Arch"
 	case TypeCargo:
 		return "Cargo"
-	case TypeChef:
-		return "Chef"
-	case TypeComposer:
-		return "Composer"
-	case TypeConan:
-		return "Conan"
-	case TypeConda:
-		return "Conda"
 	case TypeContainer:
 		return "Container"
-	case TypeCran:
-		return "CRAN"
-	case TypeDebian:
-		return "Debian"
 	case TypeGeneric:
 		return "Generic"
 	case TypeGo:
 		return "Go"
 	case TypeHelm:
 		return "Helm"
-	case TypeMaven:
-		return "Maven"
 	case TypeNpm:
 		return "npm"
-	case TypeNuGet:
-		return "NuGet"
-	case TypePub:
-		return "Pub"
-	case TypePyPI:
-		return "PyPI"
-	case TypeRpm:
-		return "RPM"
 	case TypeRubyGems:
 		return "RubyGems"
 	case TypeSwift:
 		return "Swift"
-	case TypeTerraformModule:
-		return "Terraform Module"
-	case TypeTerraformState:
-		return "Terraform State"
-	case TypeVagrant:
-		return "Vagrant"
 	}
-	panic("unknown package type: " + string(pt))
+	return string(pt) // packages from removed registries may still exist in older databases
 }
 
 // SVGName gets the name of the package type svg image
 func (pt Type) SVGName() string {
 	switch pt {
-	case TypeAlpine:
-		return "gitea-alpine"
-	case TypeArch:
-		return "gitea-arch"
 	case TypeCargo:
 		return "gitea-cargo"
-	case TypeChef:
-		return "gitea-chef"
-	case TypeComposer:
-		return "gitea-composer"
-	case TypeConan:
-		return "gitea-conan"
-	case TypeConda:
-		return "gitea-conda"
 	case TypeContainer:
 		return "octicon-container"
-	case TypeCran:
-		return "gitea-cran"
-	case TypeDebian:
-		return "gitea-debian"
 	case TypeGeneric:
 		return "octicon-package"
 	case TypeGo:
 		return "gitea-go"
 	case TypeHelm:
 		return "gitea-helm"
-	case TypeMaven:
-		return "gitea-maven"
 	case TypeNpm:
 		return "gitea-npm"
-	case TypeNuGet:
-		return "gitea-nuget"
-	case TypePub:
-		return "gitea-pub"
-	case TypePyPI:
-		return "gitea-python"
-	case TypeRpm:
-		return "gitea-rpm"
 	case TypeRubyGems:
 		return "gitea-rubygems"
 	case TypeSwift:
 		return "gitea-swift"
-	case TypeTerraformModule:
-		return "gitea-terraform"
-	case TypeTerraformState:
-		return "gitea-terraform"
-	case TypeVagrant:
-		return "gitea-vagrant"
 	}
-	panic("unknown package type: " + string(pt))
+	return "octicon-package"
 }
 
 // Package represents a package

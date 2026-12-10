@@ -14,27 +14,12 @@ import (
 	user_model "gitea.dev/models/user"
 	"gitea.dev/modules/cache"
 	"gitea.dev/modules/json"
-	"gitea.dev/modules/packages/alpine"
-	"gitea.dev/modules/packages/arch"
 	"gitea.dev/modules/packages/cargo"
-	"gitea.dev/modules/packages/chef"
-	"gitea.dev/modules/packages/composer"
-	"gitea.dev/modules/packages/conan"
-	"gitea.dev/modules/packages/conda"
 	"gitea.dev/modules/packages/container"
-	"gitea.dev/modules/packages/cran"
-	"gitea.dev/modules/packages/debian"
 	"gitea.dev/modules/packages/helm"
-	"gitea.dev/modules/packages/maven"
 	"gitea.dev/modules/packages/npm"
-	"gitea.dev/modules/packages/nuget"
-	"gitea.dev/modules/packages/pub"
-	"gitea.dev/modules/packages/pypi"
-	"gitea.dev/modules/packages/rpm"
 	"gitea.dev/modules/packages/rubygems"
 	"gitea.dev/modules/packages/swift"
-	"gitea.dev/modules/packages/terraform_module"
-	"gitea.dev/modules/packages/vagrant"
 	"gitea.dev/modules/util"
 
 	"github.com/hashicorp/go-version"
@@ -171,56 +156,24 @@ func GetPackageDescriptorWithCache(ctx context.Context, pv *PackageVersion, c *c
 
 	var metadata any
 	switch p.Type {
-	case TypeAlpine:
-		metadata = &alpine.VersionMetadata{}
-	case TypeArch:
-		metadata = &arch.VersionMetadata{}
 	case TypeCargo:
 		metadata = &cargo.Metadata{}
-	case TypeChef:
-		metadata = &chef.Metadata{}
-	case TypeComposer:
-		metadata = &composer.Metadata{}
-	case TypeConan:
-		metadata = &conan.Metadata{}
-	case TypeConda:
-		metadata = &conda.VersionMetadata{}
 	case TypeContainer:
 		metadata = &container.Metadata{}
-	case TypeCran:
-		metadata = &cran.Metadata{}
-	case TypeDebian:
-		metadata = &debian.Metadata{}
 	case TypeGeneric:
 		// generic packages have no metadata
 	case TypeGo:
 		// go packages have no metadata
 	case TypeHelm:
 		metadata = &helm.Metadata{}
-	case TypeNuGet:
-		metadata = &nuget.Metadata{}
 	case TypeNpm:
 		metadata = &npm.Metadata{}
-	case TypeMaven:
-		metadata = &maven.Metadata{}
-	case TypePub:
-		metadata = &pub.Metadata{}
-	case TypePyPI:
-		metadata = &pypi.Metadata{}
-	case TypeRpm:
-		metadata = &rpm.VersionMetadata{}
 	case TypeRubyGems:
 		metadata = &rubygems.Metadata{}
 	case TypeSwift:
 		metadata = &swift.Metadata{}
-	case TypeTerraformModule:
-		metadata = &terraform_module.Metadata{}
-	case TypeTerraformState:
-		// terraform state packages have no metadata
-	case TypeVagrant:
-		metadata = &vagrant.Metadata{}
 	default:
-		panic("unknown package type: " + string(p.Type))
+		// packages from removed registries may still exist in older databases
 	}
 	if metadata != nil {
 		if err := json.Unmarshal([]byte(pv.MetadataJSON), &metadata); err != nil {

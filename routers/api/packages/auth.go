@@ -14,7 +14,7 @@ import (
 
 var _ auth.Method = &Auth{}
 
-// Auth is for conan and container
+// Auth is for the container registry
 type Auth struct {
 	AllowGhostUser bool
 }

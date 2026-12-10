@@ -15,12 +15,8 @@ import (
 	"gitea.dev/modules/optional"
 	packages_module "gitea.dev/modules/packages"
 	packages_service "gitea.dev/services/packages"
-	alpine_service "gitea.dev/services/packages/alpine"
-	arch_service "gitea.dev/services/packages/arch"
 	cargo_service "gitea.dev/services/packages/cargo"
 	container_service "gitea.dev/services/packages/container"
-	debian_service "gitea.dev/services/packages/debian"
-	rpm_service "gitea.dev/services/packages/rpm"
 )
 
 // CleanupTask executes cleanup rules and cleanup expired package data
@@ -94,7 +90,6 @@ func executeCleanupOneRule(ctx context.Context, pcr *packages_model.PackageClean
 		return fmt.Errorf("CleanupRule [%d]: GetPackagesByType failed: %w", pcr.ID, err)
 	}
 
-	anyVersionDeleted := false
 	for _, p := range packages {
 		versionDeleted := false
 		err = db.WithTx(ctx, func(ctx context.Context) (err error) {
@@ -105,7 +100,6 @@ func executeCleanupOneRule(ctx context.Context, pcr *packages_model.PackageClean
 			log.Error("CleanupRule [%d]: executeCleanupOneRulePackage(%d) failed: %v", pcr.ID, p.ID, err)
 			continue
 		}
-		anyVersionDeleted = anyVersionDeleted || versionDeleted
 		if versionDeleted {
 			if pcr.Type == packages_model.TypeCargo {
 				owner, err := user_model.GetUserByID(ctx, pcr.OwnerID)
@@ -119,32 +113,6 @@ func executeCleanupOneRule(ctx context.Context, pcr *packages_model.PackageClean
 		}
 	}
 
-	if anyVersionDeleted {
-		switch pcr.Type {
-		case packages_model.TypeDebian:
-			if err := debian_service.BuildAllRepositoryFiles(ctx, pcr.OwnerID); err != nil {
-				return fmt.Errorf("CleanupRule [%d]: debian.BuildAllRepositoryFiles failed: %w", pcr.ID, err)
-			}
-		case packages_model.TypeAlpine:
-			if err := alpine_service.BuildAllRepositoryFiles(ctx, pcr.OwnerID); err != nil {
-				return fmt.Errorf("CleanupRule [%d]: alpine.BuildAllRepositoryFiles failed: %w", pcr.ID, err)
-			}
-		case packages_model.TypeRpm:
-			if err := rpm_service.BuildAllRepositoryFiles(ctx, pcr.OwnerID); err != nil {
-				return fmt.Errorf("CleanupRule [%d]: rpm.BuildAllRepositoryFiles failed: %w", pcr.ID, err)
-			}
-		case packages_model.TypeArch:
-			release, err := arch_service.AcquireRegistryLock(ctx, pcr.OwnerID)
-			if err != nil {
-				return err
-			}
-			defer release()
-
-			if err := arch_service.BuildAllRepositoryFiles(ctx, pcr.OwnerID); err != nil {
-				return fmt.Errorf("CleanupRule [%d]: arch.BuildAllRepositoryFiles failed: %w", pcr.ID, err)
-			}
-		}
-	}
 	return nil
 }
 

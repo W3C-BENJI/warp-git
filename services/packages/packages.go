@@ -396,54 +396,22 @@ func CheckSizeQuotaExceeded(ctx context.Context, doer, owner *user_model.User, p
 
 	var typeSpecificSize int64
 	switch packageType {
-	case packages_model.TypeAlpine:
-		typeSpecificSize = setting.Packages.LimitSizeAlpine
-	case packages_model.TypeArch:
-		typeSpecificSize = setting.Packages.LimitSizeArch
 	case packages_model.TypeCargo:
 		typeSpecificSize = setting.Packages.LimitSizeCargo
-	case packages_model.TypeChef:
-		typeSpecificSize = setting.Packages.LimitSizeChef
-	case packages_model.TypeComposer:
-		typeSpecificSize = setting.Packages.LimitSizeComposer
-	case packages_model.TypeConan:
-		typeSpecificSize = setting.Packages.LimitSizeConan
-	case packages_model.TypeConda:
-		typeSpecificSize = setting.Packages.LimitSizeConda
 	case packages_model.TypeContainer:
 		typeSpecificSize = setting.Packages.LimitSizeContainer
-	case packages_model.TypeCran:
-		typeSpecificSize = setting.Packages.LimitSizeCran
-	case packages_model.TypeDebian:
-		typeSpecificSize = setting.Packages.LimitSizeDebian
 	case packages_model.TypeGeneric:
 		typeSpecificSize = setting.Packages.LimitSizeGeneric
 	case packages_model.TypeGo:
 		typeSpecificSize = setting.Packages.LimitSizeGo
 	case packages_model.TypeHelm:
 		typeSpecificSize = setting.Packages.LimitSizeHelm
-	case packages_model.TypeMaven:
-		typeSpecificSize = setting.Packages.LimitSizeMaven
 	case packages_model.TypeNpm:
 		typeSpecificSize = setting.Packages.LimitSizeNpm
-	case packages_model.TypeNuGet:
-		typeSpecificSize = setting.Packages.LimitSizeNuGet
-	case packages_model.TypePub:
-		typeSpecificSize = setting.Packages.LimitSizePub
-	case packages_model.TypePyPI:
-		typeSpecificSize = setting.Packages.LimitSizePyPI
-	case packages_model.TypeRpm:
-		typeSpecificSize = setting.Packages.LimitSizeRpm
 	case packages_model.TypeRubyGems:
 		typeSpecificSize = setting.Packages.LimitSizeRubyGems
 	case packages_model.TypeSwift:
 		typeSpecificSize = setting.Packages.LimitSizeSwift
-	case packages_model.TypeTerraformModule:
-		typeSpecificSize = setting.Packages.LimitSizeTerraformModule
-	case packages_model.TypeTerraformState:
-		typeSpecificSize = setting.Packages.LimitSizeTerraformState
-	case packages_model.TypeVagrant:
-		typeSpecificSize = setting.Packages.LimitSizeVagrant
 	}
 	if typeSpecificSize > -1 && typeSpecificSize < uploadSize {
 		return ErrQuotaTypeSize

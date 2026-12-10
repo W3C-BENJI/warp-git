@@ -72,9 +72,6 @@ func (m *SpecManagerType) Add(t packages_model.Type, spec Specialization) {
 }
 
 func (m *SpecManagerType) Get(t packages_model.Type) Specialization {
-	if len(m.specMap) == 0 {
-		panic("specialization not initialized")
-	}
 	spec := m.specMap[t]
 	if spec == nil {
 		return &specDefault{}

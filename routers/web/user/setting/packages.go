@@ -5,13 +5,9 @@ package setting
 
 import (
 	"net/http"
-	"strings"
 
-	user_model "gitea.dev/models/user"
-	chef_module "gitea.dev/modules/packages/chef"
 	"gitea.dev/modules/setting"
 	"gitea.dev/modules/templates"
-	"gitea.dev/modules/util"
 	shared "gitea.dev/routers/web/shared/packages"
 	"gitea.dev/services/context"
 )
@@ -93,22 +89,4 @@ func RebuildCargoIndex(ctx *context.Context) {
 	shared.RebuildCargoIndex(ctx, ctx.Doer)
 
 	ctx.Redirect(setting.AppSubURL + "/user/settings/packages")
-}
-
-func RegenerateChefKeyPair(ctx *context.Context) {
-	priv, pub, err := util.GenerateKeyPair(chef_module.KeyBits)
-	if err != nil {
-		ctx.ServerErrorAuto(err)
-		return
-	}
-
-	if err := user_model.SetUserSetting(ctx, ctx.Doer.ID, chef_module.SettingPublicPem, pub); err != nil {
-		ctx.ServerErrorAuto(err)
-		return
-	}
-
-	ctx.ServeContent(strings.NewReader(priv), context.ServeHeaderOptions{
-		ContentType: "application/x-pem-file",
-		Filename:    ctx.Doer.Name + ".priv",
-	})
 }

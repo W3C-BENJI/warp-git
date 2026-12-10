@@ -9031,7 +9031,7 @@
             "$ref": "#/components/schemas/Repository"
           },
           "type": {
-            "description": "The type of the package (e.g., npm, maven, docker)",
+            "description": "The type of the package (e.g., npm, cargo, container)",
             "type": "string",
             "x-go-name": "Type"
           },
@@ -9067,7 +9067,7 @@
             "additionalProperties": {
               "type": "string"
             },
-            "description": "The type specific properties locating the package file, e.g. the distribution and component of a Debian package",
+            "description": "The type specific properties locating the package file",
             "type": "object",
             "x-go-name": "Properties"
           },
@@ -13003,30 +13003,14 @@
             "name": "type",
             "schema": {
               "enum": [
-                "alpine",
-                "arch",
                 "cargo",
-                "chef",
-                "composer",
-                "conan",
-                "conda",
                 "container",
-                "cran",
-                "debian",
                 "generic",
                 "go",
                 "helm",
-                "maven",
                 "npm",
-                "nuget",
-                "pub",
-                "pypi",
-                "rpm",
                 "rubygems",
-                "swift",
-                "terraform",
-                "terraform-module",
-                "vagrant"
+                "swift"
               ],
               "type": "string"
             }
@@ -17473,30 +17457,14 @@
             "name": "type",
             "schema": {
               "enum": [
-                "alpine",
-                "arch",
                 "cargo",
-                "chef",
-                "composer",
-                "conan",
-                "conda",
                 "container",
-                "cran",
-                "debian",
                 "generic",
                 "go",
                 "helm",
-                "maven",
                 "npm",
-                "nuget",
-                "pub",
-                "pypi",
-                "rpm",
                 "rubygems",
-                "swift",
-                "terraform",
-                "terraform-module",
-                "vagrant"
+                "swift"
               ],
               "type": "string"
             }

@@ -39,7 +39,7 @@ func TestCreatePackageAndAddFileRestoresMissingBlobFile(t *testing.T) {
 		_, pf, err := CreatePackageAndAddFile(t.Context(),
 			&PackageCreationInfo{
 				Owner:            user,
-				PackageType:      packages_model.TypeNuGet,
+				PackageType:      packages_model.TypeGeneric,
 				Name:             name,
 				Version:          "1.0.0",
 				SemverCompatible: true,
@@ -57,15 +57,15 @@ func TestCreatePackageAndAddFileRestoresMissingBlobFile(t *testing.T) {
 	// This test data is from https://github.com/go-gitea/gitea/issues/39215, it doesn't really matter, actually.
 	// The key point is that if the blob object is missing in the content storage, it must be restored when uploaded again.
 	pkgData := test.WriteZipArchive(map[string]string{
-		"package.nuspec":         "<package><metadata><id>nuget.repro</id><version>1.0.0</version></metadata></package>",
-		"lib/netstandard2.0/_._": "",
+		"package.json":    `{"name":"generic.repro","version":"1.0.0"}`,
+		"lib/generic/_._": "",
 	}).Bytes()
 	pkgDataSum := sha256.Sum256(pkgData)
 	key := packages_module.BlobHash256Key(hex.EncodeToString(pkgDataSum[:]))
 	contentStore := packages_module.NewContentStore()
 
 	// The initial upload writes the blob row and its file
-	pf1, err := uploadPackage(t, user, "nuget.repro", "nuget.repro.1.0.0.nupkg", pkgData)
+	pf1, err := uploadPackage(t, user, "generic.repro", "generic.repro.1.0.0.bin", pkgData)
 	require.NoError(t, err)
 	sz, err := contentStore.OptionalSize(key)
 	assert.NoError(t, err)
@@ -78,7 +78,7 @@ func TestCreatePackageAndAddFileRestoresMissingBlobFile(t *testing.T) {
 	assert.EqualValues(t, -1, sz.ValueOrDefault(-1))
 
 	// Publishing a package with identical content must restore the blob file
-	pf2, err := uploadPackage(t, user, "nuget.repro-copy", "nuget.repro-copy.1.0.0.nupkg", pkgData)
+	pf2, err := uploadPackage(t, user, "generic.repro-copy", "generic.repro-copy.1.0.0.bin", pkgData)
 	require.NoError(t, err)
 	sz, err = contentStore.OptionalSize(key)
 	assert.NoError(t, err)

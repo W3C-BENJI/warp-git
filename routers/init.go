@@ -46,7 +46,6 @@ import (
 	"gitea.dev/services/mergequeue"
 	mirror_service "gitea.dev/services/mirror"
 	"gitea.dev/services/oauth2_provider"
-	packages_spec "gitea.dev/services/packages/pkgspec"
 	pull_service "gitea.dev/services/pull"
 	release_service "gitea.dev/services/release"
 	repo_service "gitea.dev/services/repository"
@@ -143,7 +142,6 @@ func InitWebInstalled(ctx context.Context) {
 	mustInitCtx(ctx, models.Init)
 	mustInitCtx(ctx, authmodel.Init)
 	mustInitCtx(ctx, repo_service.Init)
-	mustInit(packages_spec.InitManager)
 
 	// Booting long running goroutines.
 	mustInitCtx(ctx, gitproxy_service.Run) // must start before mirror/migration services spawn git

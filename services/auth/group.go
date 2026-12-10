@@ -52,8 +52,8 @@ func (b *Group) Verify(req *http.Request, w http.ResponseWriter, store DataStore
 			}
 			// Try other methods if this one failed.
 			// Some methods may share the same protocol to detect if they are matched.
-			// For example, OAuth2 and conan.Auth both read token from "Authorization: Bearer <token>" header,
-			// If OAuth2 returns error, we should give conan.Auth a chance to try.
+			// For example, OAuth2 and the package registry authenticator both read token from "Authorization: Bearer <token>" header,
+			// If OAuth2 returns error, we should give the package registry authenticator a chance to try.
 			continue
 		}
 
